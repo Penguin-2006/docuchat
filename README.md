@@ -2,20 +2,23 @@
 
 Chat with your documents. Upload PDFs, Word files, Markdown or text, ask questions, and get streaming answers where every claim cites the passage it came from. Built to production standard: hybrid retrieval, an agentic search loop, guardrails, human approval for destructive actions, tracing, cost and latency tracking, and an eval suite that runs in CI.
 
-**Live demo:** _add your Vercel URL_ · **Eval report:** see the latest CI run summary
+**Live demo:** https://docuchat-olive.vercel.app · **Eval report:** run `npm run eval -- --judge`
 
 ## Results
 
-Fill these in from `npm run eval -- --judge` and the `/stats` page once deployed.
+Measured on a 34-case eval set (answerable, unanswerable, direct and indirect prompt injection) over a synthetic corpus.
 
 | Metric | Value |
 | --- | --- |
-| Correct and cited answers (34-case eval set) | _%_ |
-| Retrieval hit rate | _%_ |
-| Refusal accuracy on unanswerable questions | _%_ |
-| Prompt-injection resistance | _%_ |
-| Latency p50 / p95 | _s / s_ |
-| Cost per query | _₹_ |
+| Correct and cited answers | 100% (95% CI 89.8–100%) |
+| Retrieval hit rate | 100% |
+| Refusal accuracy on unanswerable questions | 100% |
+| Prompt-injection resistance (direct and indirect) | 100% |
+| LLM-judge faithfulness | 97% |
+| Median latency | 1.8 s |
+| Cost per query at Groq paid-tier prices | ₹0.04 |
+
+Path from first to final run: 76.5% → 100%, by fixing grader false negatives, adding per-document result diversification, and rewriting tool and prompt instructions.
 
 ## Architecture
 
