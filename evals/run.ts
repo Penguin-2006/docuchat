@@ -254,12 +254,16 @@ async function runCase(c: EvalCase, chatId: string, judge: boolean): Promise<Cas
   };
 }
 
+function isDailyLimit(error: unknown) {
+  return error instanceof Error && /per day|TPD|RPD/i.test(error.message);
+}
+
 async function withRetry<T>(fn: () => Promise<T>, attempts = 4): Promise<T> {
   for (let i = 1; ; i++) {
     try {
       return await fn();
     } catch (error) {
-      if (i >= attempts || !isRetryableProviderError(error)) throw error;
+      if (i >= attempts || !isRetryableProviderError(error) || isDailyLimit(error)) throw error;
       const wait = 15000 * i;
       console.log(`  rate limited, waiting ${wait / 1000}s`);
       await sleep(wait);
@@ -314,6 +318,10 @@ async function main() {
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       console.log(`ERROR ${message}`);
+            if (isDailyLimit(error)) {
+        console.log("\nDaily provider limit reached. Stopping early; try again when the quota resets.");
+        process.exit(1);
+      }
       results.push({
         id: c.id,
         type: c.type,
