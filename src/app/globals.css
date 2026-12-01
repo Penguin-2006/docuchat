@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-white text-neutral-900 antialiased;
+}
+
+.citation {
+  @apply mx-0.5 inline-flex items-center rounded border border-neutral-300 px-1 text-[11px] font-medium leading-4 text-neutral-700 align-baseline hover:bg-neutral-100;
+}
