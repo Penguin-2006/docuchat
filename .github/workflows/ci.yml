@@ -10,8 +10,8 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
@@ -46,12 +46,11 @@ jobs:
       DATABASE_URL: postgres://postgres:postgres@localhost:5432/docuchat
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GOOGLE_GENERATIVE_AI_API_KEY }}
-      COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}
       EVAL_DELAY_MS: "8000"
       EVAL_MIN_PASS_RATE: "0.8"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
@@ -61,7 +60,7 @@ jobs:
       - if: always()
         run: cat evals/results/report.md >> "$GITHUB_STEP_SUMMARY"
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: eval-results
           path: evals/results

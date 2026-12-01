@@ -60,3 +60,29 @@ describe("ingestion quarantine", () => {
     expect(result.content).toBe("Part number KP-2209.\n\nReturns within 30 days.");
   });
 });
+
+
+describe("diversify", () => {
+  it("caps results per document so other documents get a slot", async () => {
+    const { diversify } = await import("@/lib/rag/search");
+    const ranked = ["a", "a", "a", "a", "a", "b"].map((documentId, i) => ({ documentId, i }));
+    expect(diversify(ranked, 5).map((h) => h.documentId)).toEqual(["a", "a", "a", "b", "a"]);
+  });
+
+  it("fills with the same document when nothing else matches", async () => {
+    const { diversify } = await import("@/lib/rag/search");
+    const ranked = ["a", "a", "a", "a"].map((documentId, i) => ({ documentId, i }));
+    expect(diversify(ranked, 5)).toHaveLength(4);
+  });
+});
+
+describe("compaction window", () => {
+  it("keeps messages in the window until they are summarised", async () => {
+    const { summarizeIfNeeded } = await import("@/lib/agent/memory");
+    const ten = Array.from({ length: 10 }, (_, i) =>
+      msg(String(i), i % 2 === 0 ? "user" : "assistant", [{ type: "text", text: `m${i}` }]),
+    );
+    const result = await summarizeIfNeeded({ chatId: "c", messages: ten, summary: null, summarizedCount: 0 });
+    expect(result.start).toBe(0);
+  });
+});

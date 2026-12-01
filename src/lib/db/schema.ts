@@ -133,13 +133,6 @@ export const chunks = pgTable(
   ],
 );
 
-export type ChatMessageRecord = {
-  id: string;
-  role: "user" | "assistant" | "system";
-  parts: unknown[];
-  metadata?: unknown;
-};
-
 export const chats = pgTable(
   "chats",
   {

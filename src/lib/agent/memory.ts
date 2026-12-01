@@ -47,7 +47,7 @@ export async function summarizeIfNeeded(params: {
 }) {
   const { start } = recentWindow(params.messages);
   if (start - params.summarizedCount < SUMMARIZE_BATCH || !process.env.GROQ_API_KEY) {
-    return { summary: params.summary, start: Math.max(start, 0) };
+    return { summary: params.summary, start: params.summarizedCount };
   }
   const toSummarize = params.messages
     .slice(params.summarizedCount, start)

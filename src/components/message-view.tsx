@@ -18,7 +18,7 @@ function collectSources(message: ChatUIMessage) {
 }
 
 function renderInline(text: string, sources: Map<string, SourceRef>, onCite: (ref: string) => void) {
-    const tokens = text.split(/([\[【]\s*S\d+(?:†[^\]】]*)?\s*[\]】]|\*\*[^*]+\*\*|`[^`]+`)/g);
+    const tokens = text.split(/([\[【]\s*S\d+(?:†[^\]】]*)?\s*[\]】]|\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`)/g);
   return tokens.map((token, i) => {
             const cite = /^[\[【]\s*(S\d+)(?:†[^\]】]*)?\s*[\]】]$/.exec(token);
     if (cite) {
@@ -36,6 +36,7 @@ function renderInline(text: string, sources: Map<string, SourceRef>, onCite: (re
       );
     }
     if (token.startsWith("**") && token.endsWith("**")) return <strong key={i}>{token.slice(2, -2)}</strong>;
+        if (token.length > 2 && token.startsWith("*") && token.endsWith("*")) return <em key={i}>{token.slice(1, -1)}</em>;
     if (token.startsWith("`") && token.endsWith("`"))
       return (
         <code key={i} className="rounded bg-neutral-100 px-1 text-[0.9em]">

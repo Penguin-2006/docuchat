@@ -47,3 +47,30 @@ describe("citations", () => {
     expect(stripInvalidCitations("A [S1][S9].", ["S9"])).toBe("A [S1].");
   });
 });
+
+
+describe("citation formats", () => {
+  it("accepts full-width brackets and line-range suffixes from gpt-oss", () => {
+    expect(extractCitations("Stop using it【S1】 and call support【S2†L3-L5】.")).toEqual(["S1", "S2"]);
+  });
+});
+
+describe("not-found detection", () => {
+  it("handles curly apostrophes", () => {
+    expect(checkCitations("I couldn’t find any mention of that.", () => false, true).saysNotFound).toBe(true);
+  });
+});
+
+describe("model phrasing variants", () => {
+  it("accepts spaces inside citation brackets", () => {
+    expect(extractCitations("Paged at 09:58 [ S1 ].")).toEqual(["S1"]);
+  });
+
+  it("detects other ways of saying not found", () => {
+    const say = (t: string) => checkCitations(t, () => false, true).saysNotFound;
+    expect(say("The uploaded documents do not contain a statement identifying the CEO.")).toBe(true);
+    expect(say("I wasn’t able to find that information.")).toBe(true);
+    expect(say("The handbook doesn't mention pets.")).toBe(true);
+    expect(say("Employees get 24 days of leave [S1].")).toBe(false);
+  });
+});

@@ -10,6 +10,10 @@ const github =
     ? { github: { clientId: process.env.GITHUB_CLIENT_ID, clientSecret: process.env.GITHUB_CLIENT_SECRET } }
     : undefined;
 
+const vercelOrigins = [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL, process.env.VERCEL_PROJECT_PRODUCTION_URL]
+  .filter((host): host is string => Boolean(host))
+  .map((host) => `https://${host}`);
+
 export const auth = betterAuth({
   database: drizzleAdapter(db, {
     provider: "pg",
@@ -17,6 +21,7 @@ export const auth = betterAuth({
   }),
   emailAndPassword: { enabled: true, minPasswordLength: 8 },
   socialProviders: github,
+  trustedOrigins: vercelOrigins,
   rateLimit: { enabled: true, window: 60, max: 30 },
   plugins: [nextCookies()],
 });
