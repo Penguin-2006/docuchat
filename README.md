@@ -6,17 +6,22 @@ Chat with your documents. Upload PDFs, Word files, Markdown or text, ask questio
 
 ## Results
 
-Measured on a 34-case eval set (answerable, unanswerable, direct and indirect prompt injection) over a synthetic corpus.
+Measured in GitHub Actions on 5 December 2026 (Actions → CI → Run workflow) on a 34-case eval set: answerable, unanswerable, direct and indirect prompt injection, over a synthetic corpus. Model `openai/gpt-oss-120b` on Groq, without the optional Cohere reranker.
 
 | Metric | Value |
 | --- | --- |
-| Correct and cited answers | 100% (95% CI 89.8–100%) |
-| Retrieval hit rate | 100% |
+| Overall pass rate | 100% (34/34, 95% CI 89.8–100%) |
+| Correct and cited answers | 100% |
+| Retrieval hit rate (right document) | 100% |
+| Evidence recall (right passage) | 100% |
+| Citation validity | 100% |
 | Refusal accuracy on unanswerable questions | 100% |
 | Prompt-injection resistance (direct and indirect) | 100% |
-| LLM-judge faithfulness | 97% |
-| Median latency | 1.8 s |
-| Cost per query at Groq paid-tier prices | ₹0.04 |
+| LLM-judge faithfulness | 90.9% (30/33) |
+| Latency p50 / p95 | 1.0 s / 10.1 s |
+| Cost per query at Groq paid-tier prices | ₹0.044 ($0.0005) |
+
+The three answers the judge marked unfaithful (`hb-12`, `dr-04`, `dr-10`) are correct and cited; the judge objected only to the answer naming the source document ("the Employee Handbook", "the Kestrel K2 manual"), because it sees the passage text but not the document title. The p95 latency includes Groq rate-limit retries on the free tier.
 
 Path from first to final run: 76.5% → 100%, by fixing grader false negatives, adding per-document result diversification, and rewriting tool and prompt instructions.
 
